@@ -1,5 +1,5 @@
 import { useAuth } from '@/domains/auth/hooks/useAuth';
-import { NavLink } from '@/components/atoms/NavLink';
+import { NavLink } from '@/components/atoms';
 import { Package } from 'lucide-react';
 import React from 'react';
 
