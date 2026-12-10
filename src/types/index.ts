@@ -74,3 +74,10 @@ export const ErrorCode = {
 } as const;
 
 export type ErrorCodeType = (typeof ErrorCode)[keyof typeof ErrorCode];
+
+/**
+ * Re-export domain types
+ */
+export * from './catalog';
+export * from './inventory';
+export * from './commerce';
