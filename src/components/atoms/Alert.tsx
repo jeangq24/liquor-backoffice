@@ -1,4 +1,5 @@
 import React from 'react';
+import { Info, CheckCircle, AlertCircle, XCircle, X } from 'lucide-react';
 
 export interface AlertProps {
   variant?: 'info' | 'success' | 'warning' | 'danger';
@@ -19,11 +20,19 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
       danger: 'bg-danger bg-opacity-10 text-primary border border-danger border-opacity-30',
     };
 
-    const iconVariants = {
-      info: '📘',
-      success: '✅',
-      warning: '⚠️',
-      danger: '❌',
+    const getIcon = () => {
+      switch (variant) {
+        case 'info':
+          return <Info className="w-5 h-5 flex-shrink-0 text-info" />;
+        case 'success':
+          return <CheckCircle className="w-5 h-5 flex-shrink-0 text-secondary" />;
+        case 'warning':
+          return <AlertCircle className="w-5 h-5 flex-shrink-0 text-warning" />;
+        case 'danger':
+          return <XCircle className="w-5 h-5 flex-shrink-0 text-danger" />;
+        default:
+          return null;
+      }
     };
 
     return (
@@ -34,7 +43,7 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-3">
-            <span className="text-lg flex-shrink-0">{iconVariants[variant]}</span>
+            {getIcon()}
             <div>
               {title && <h3 className="font-semibold text-sm mb-1 text-primary">{title}</h3>}
               <p className="text-sm text-primary">{message}</p>
@@ -47,7 +56,7 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
               className="ml-2 inline-flex text-primary hover:opacity-75 flex-shrink-0"
               aria-label="Dismiss alert"
             >
-              <span className="text-lg">×</span>
+              <X className="w-5 h-5" />
             </button>
           )}
         </div>
