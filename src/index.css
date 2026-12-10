@@ -1,6 +1,4 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 /* Design Tokens */
 :root {
@@ -102,4 +100,54 @@ body {
 /* Disable focus outline for mouse users (optional) */
 *:focus:not(:focus-visible) {
   outline: none;
+}
+
+/* Custom color utility classes for Tailwind 4 */
+@layer components {
+  .bg-primary { @apply bg-[#1f2937]; }
+  .bg-primary-light { @apply bg-[#374151]; }
+  .bg-primary-dark { @apply bg-[#111827]; }
+  
+  .bg-secondary { @apply bg-[#059669]; }
+  .bg-secondary-light { @apply bg-[#10b981]; }
+  .bg-secondary-dark { @apply bg-[#047857]; }
+  
+  .bg-danger { @apply bg-[#dc2626]; }
+  .bg-danger-light { @apply bg-[#ef4444]; }
+  
+  .bg-warning { @apply bg-[#f59e0b]; }
+  .bg-warning-light { @apply bg-[#fbbf24]; }
+  
+  .bg-success { @apply bg-[#10b981]; }
+  .bg-success-light { @apply bg-[#34d399]; }
+  
+  .bg-info { @apply bg-[#3b82f6]; }
+  .bg-info-light { @apply bg-[#60a5fa]; }
+  
+  .text-primary { @apply text-[#1f2937]; }
+  .text-primary-light { @apply text-[#374151]; }
+  .text-primary-dark { @apply text-[#111827]; }
+  
+  .text-secondary { @apply text-[#059669]; }
+  .text-secondary-light { @apply text-[#10b981]; }
+  .text-secondary-dark { @apply text-[#047857]; }
+  
+  .text-danger { @apply text-[#dc2626]; }
+  .text-danger-light { @apply text-[#ef4444]; }
+  
+  .text-warning { @apply text-[#f59e0b]; }
+  .text-warning-light { @apply text-[#fbbf24]; }
+  
+  .text-success { @apply text-[#10b981]; }
+  .text-success-light { @apply text-[#34d399]; }
+  
+  .text-info { @apply text-[#3b82f6]; }
+  .text-info-light { @apply text-[#60a5fa]; }
+  
+  .border-primary { @apply border-[#1f2937]; }
+  .border-secondary { @apply border-[#059669]; }
+  .border-danger { @apply border-[#dc2626]; }
+  .border-warning { @apply border-[#f59e0b]; }
+  .border-success { @apply border-[#10b981]; }
+  .border-info { @apply border-[#3b82f6]; }
 }

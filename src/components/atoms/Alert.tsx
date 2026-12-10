@@ -13,28 +13,38 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
     ref,
   ) => {
     const variantClasses = {
-      info: 'bg-blue-50 text-info border-info/30',
-      success: 'bg-green-50 text-success border-success/30',
-      warning: 'bg-yellow-50 text-warning border-warning/30',
-      danger: 'bg-red-50 text-danger border-danger/30',
+      info: 'bg-info bg-opacity-10 text-primary border border-info border-opacity-30',
+      success: 'bg-secondary bg-opacity-10 text-primary border border-secondary border-opacity-30',
+      warning: 'bg-warning bg-opacity-10 text-primary border border-warning border-opacity-30',
+      danger: 'bg-danger bg-opacity-10 text-primary border border-danger border-opacity-30',
+    };
+
+    const iconVariants = {
+      info: '📘',
+      success: '✅',
+      warning: '⚠️',
+      danger: '❌',
     };
 
     return (
       <div
         ref={ref}
-        className={`rounded-md border p-4 ${variantClasses[variant]}`}
+        className={`rounded-lg p-4 ${variantClasses[variant]}`}
         role="alert"
       >
-        <div className="flex items-start justify-between">
-          <div>
-            {title && <h3 className="font-medium">{title}</h3>}
-            <p className="text-sm">{message}</p>
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-start gap-3">
+            <span className="text-lg flex-shrink-0">{iconVariants[variant]}</span>
+            <div>
+              {title && <h3 className="font-semibold text-sm mb-1 text-primary">{title}</h3>}
+              <p className="text-sm text-primary">{message}</p>
+            </div>
           </div>
           {onClose && (
             <button
               type="button"
               onClick={onClose}
-              className="ml-4 inline-flex text-current hover:opacity-75"
+              className="ml-2 inline-flex text-primary hover:opacity-75 flex-shrink-0"
               aria-label="Dismiss alert"
             >
               <span className="text-lg">×</span>

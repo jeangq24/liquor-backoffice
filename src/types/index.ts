@@ -34,16 +34,30 @@ export interface PaginatedResponse<T> {
 export interface User {
   id: string;
   email: string;
-  name: string;
+  fullName: string;
   role: 'ADMIN' | 'MANAGER' | 'OPERATOR';
-  createdAt: string;
-  updatedAt: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
-export interface AuthContext {
+export interface LoginRequest {
+  email: string;
+  password: string;
+}
+
+export interface LoginResponse {
+  token: string;
+  user: User;
+  expiresIn: number;
+}
+
+export interface AuthContextType {
   user: User | null;
   isAuthenticated: boolean;
   isLoading: boolean;
+  login: (email: string, password: string) => Promise<void>;
+  logout: () => void;
+  token: string | null;
 }
 
 /**

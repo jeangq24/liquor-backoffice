@@ -1,6 +1,6 @@
 /**
  * HTTP client utility for backend communication
- * This will be replaced/enhanced with BFF-specific implementation
+ * Handles responses from BFF which wraps data in { success, data, timestamp } format
  */
 
 import type { ApiError, ApiResponse } from '@/types';
@@ -8,6 +8,13 @@ import { ErrorCode, HTTP_STATUS, API_TIMEOUT } from '@/utils/constants';
 
 export interface FetchOptions extends RequestInit {
   timeout?: number;
+}
+
+interface BFFResponse<T> {
+  success: boolean;
+  data?: T;
+  error?: ApiError;
+  timestamp?: string;
 }
 
 export async function httpClient<T>(
@@ -77,11 +84,34 @@ export async function httpClient<T>(
       };
     }
 
-    // Handle successful response
-    const data = await response.json();
+    // Parse response from BFF
+    const bffResponse: BFFResponse<T> = await response.json();
+
+    // BFF wraps response in { success, data, timestamp } format
+    // We need to unwrap it to match our ApiResponse contract
+    if (bffResponse.success && bffResponse.data) {
+      return {
+        success: true,
+        data: bffResponse.data,
+      };
+    }
+
+    // If BFF says success but no data, it's an error
+    if (!bffResponse.success) {
+      return {
+        success: false,
+        error: bffResponse.error || {
+          code: ErrorCode.SERVER_ERROR,
+          message: 'Unknown error',
+          statusCode: response.status,
+        },
+      };
+    }
+
+    // Fallback: return whatever data we got
     return {
       success: true,
-      data,
+      data: bffResponse.data,
     };
   } catch (err) {
     clearTimeout(timeoutId);

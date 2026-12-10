@@ -18,3 +18,8 @@ export const HTTP_STATUS = {
   INTERNAL_SERVER_ERROR: 500,
   SERVICE_UNAVAILABLE: 503,
 } as const;
+
+export const STORAGE_KEYS = {
+  AUTH_TOKEN: 'auth_token',
+  AUTH_USER: 'auth_user',
+} as const;
