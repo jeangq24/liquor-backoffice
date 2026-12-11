@@ -4,6 +4,7 @@ import { AuthProvider } from '@/domains/auth/contexts/AuthContext';
 import { LoginPage } from '@/domains/auth/pages/LoginPage';
 import { DashboardPage } from '@/domains/auth/pages/DashboardPage';
 import { ProtectedRoute } from '@/domains/auth/components/ProtectedRoute';
+import { BrandsListPage } from '@/domains/catalog';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -26,6 +27,14 @@ export function App() {
               element={
                 <ProtectedRoute>
                   <DashboardPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/catalog/brands"
+              element={
+                <ProtectedRoute requiredRoles={['ADMIN', 'MANAGER']}>
+                  <BrandsListPage />
                 </ProtectedRoute>
               }
             />

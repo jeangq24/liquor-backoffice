@@ -1,6 +1,7 @@
 import { useAuth } from '@/domains/auth/hooks/useAuth';
 import { AppLayout } from '@/layouts/AppLayout';
-import { Lock, Settings, Link2, Package, BarChart3, ShoppingCart, Users, AlertCircle } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { Lock, Settings, Link2, Package, BarChart3, ShoppingCart, Users, AlertCircle, Tag } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 interface ModuleConfig {
@@ -11,12 +12,23 @@ interface ModuleConfig {
   gradientStyle: string;
   requiredRoles: ('ADMIN' | 'MANAGER' | 'OPERATOR')[];
   comingSoon?: boolean;
+  path?: string;
 }
 
 export function DashboardPage() {
   const { user, isLoading } = useAuth();
+  const navigate = useNavigate();
 
   const allModules: ModuleConfig[] = [
+    {
+      Icon: Tag,
+      name: 'Marcas',
+      description: 'Gestionar marcas y SKU',
+      status: 'Disponible',
+      gradientStyle: 'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)',
+      requiredRoles: ['ADMIN', 'MANAGER'],
+      path: '/catalog/brands',
+    },
     {
       Icon: Package,
       name: 'Productos',
@@ -165,10 +177,15 @@ export function DashboardPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-6">
             {allowedModules.map((module) => {
               const IconComponent = module.Icon;
+              const isClickable = !module.comingSoon && module.path;
+              
               return (
                 <div
                   key={module.name}
-                  className="border border-gray-200 rounded-lg p-6 hover:shadow-md hover:border-secondary transition-all duration-200 group cursor-pointer"
+                  onClick={() => isClickable && navigate(module.path!)}
+                  className={`border border-gray-200 rounded-lg p-6 hover:shadow-md hover:border-secondary transition-all duration-200 group ${
+                    isClickable ? 'cursor-pointer' : 'cursor-default'
+                  }`}
                 >
                   <div
                     className="inline-flex items-center justify-center p-3 rounded-lg text-white mb-3 group-hover:scale-110 transition-transform"
