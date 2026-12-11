@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Button, Input, Alert } from '@/components/atoms';
+import { Button, Input } from '@/components/atoms';
+import { useToast } from '@/hooks/useToast';
 import type { LoginFormData } from '../schemas/loginSchema';
 import { loginSchema } from '../schemas/loginSchema';
 
@@ -11,7 +12,7 @@ interface LoginFormProps {
 }
 
 export function LoginForm({ onSubmit, isLoading = false }: LoginFormProps) {
-  const [submitError, setSubmitError] = useState<string | null>(null);
+  const toast = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const {
@@ -24,17 +25,23 @@ export function LoginForm({ onSubmit, isLoading = false }: LoginFormProps) {
   });
 
   const onFormSubmit = async (data: LoginFormData) => {
-    setSubmitError(null);
     setIsSubmitting(true);
     console.log('[LoginForm] Submitting login form:', data.email);
 
     try {
       await onSubmit(data);
       console.log('[LoginForm] Login successful');
+      toast.success({
+        title: 'Sesión iniciada',
+        message: 'Bienvenido al panel de administración',
+      });
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Ocurrió un error';
       console.error('[LoginForm] Login error:', errorMessage);
-      setSubmitError(errorMessage);
+      toast.error({
+        title: 'Error en el inicio de sesión',
+        message: errorMessage,
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -44,10 +51,6 @@ export function LoginForm({ onSubmit, isLoading = false }: LoginFormProps) {
 
   return (
     <form onSubmit={handleSubmit(onFormSubmit)} className="space-y-6">
-      {submitError && (
-        <Alert variant="danger" message={submitError} />
-      )}
-
       <div>
         <Input
           {...register('email')}
