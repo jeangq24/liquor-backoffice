@@ -183,4 +183,95 @@ export const catalogService = {
 
     return response.data;
   },
+
+  /**
+   * Create a new brand (BO-12)
+   */
+  async createBrand(data: {
+    name: string;
+    slug: string;
+    description?: string | null;
+    logoPath?: string | null;
+  }): Promise<Brand> {
+    const response = await httpClient<Brand>(
+      `${BFF_URL}/api/v1/catalog/brands`,
+      {
+        method: 'POST',
+        headers: getAuthHeaders(),
+        body: JSON.stringify(data),
+      },
+    );
+
+    if (!response.success || !response.data) {
+      throw new Error(response.error?.message || 'Failed to create brand');
+    }
+
+    return response.data;
+  },
+
+  /**
+   * Update an existing brand (BO-12)
+   */
+  async updateBrand(
+    id: string,
+    data: {
+      name?: string;
+      slug?: string;
+      description?: string | null;
+      logoPath?: string | null;
+    },
+  ): Promise<Brand> {
+    const response = await httpClient<Brand>(
+      `${BFF_URL}/api/v1/catalog/brands/${id}`,
+      {
+        method: 'PATCH',
+        headers: getAuthHeaders(),
+        body: JSON.stringify(data),
+      },
+    );
+
+    if (!response.success || !response.data) {
+      throw new Error(response.error?.message || 'Failed to update brand');
+    }
+
+    return response.data;
+  },
+
+  /**
+   * Activate a brand (BO-12)
+   */
+  async activateBrand(id: string): Promise<Brand> {
+    const response = await httpClient<Brand>(
+      `${BFF_URL}/api/v1/catalog/brands/${id}/activate`,
+      {
+        method: 'PATCH',
+        headers: getAuthHeaders(),
+      },
+    );
+
+    if (!response.success || !response.data) {
+      throw new Error(response.error?.message || 'Failed to activate brand');
+    }
+
+    return response.data;
+  },
+
+  /**
+   * Deactivate a brand (BO-12)
+   */
+  async deactivateBrand(id: string): Promise<Brand> {
+    const response = await httpClient<Brand>(
+      `${BFF_URL}/api/v1/catalog/brands/${id}/deactivate`,
+      {
+        method: 'PATCH',
+        headers: getAuthHeaders(),
+      },
+    );
+
+    if (!response.success || !response.data) {
+      throw new Error(response.error?.message || 'Failed to deactivate brand');
+    }
+
+    return response.data;
+  },
 };

@@ -5,6 +5,7 @@ import { LoginPage } from '@/domains/auth/pages/LoginPage';
 import { DashboardPage } from '@/domains/auth/pages/DashboardPage';
 import { ProtectedRoute } from '@/domains/auth/components/ProtectedRoute';
 import { BrandsListPage } from '@/domains/catalog';
+import { ToastContainer } from '@/components/organisms/ToastContainer';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -41,6 +42,7 @@ export function App() {
             <Route path="/" element={<Navigate to="/dashboard" replace />} />
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Routes>
+          <ToastContainer />
         </Router>
       </AuthProvider>
     </QueryClientProvider>
