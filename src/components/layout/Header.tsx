@@ -9,6 +9,7 @@ interface HeaderProps {
 
 const routeTitles: Record<string, string> = {
   '/dashboard': 'Dashboard',
+  '/catalog/brands': 'Marcas',
   '/catalog/products': 'Productos',
   '/inventory': 'Inventario',
   '/orders': 'Pedidos',

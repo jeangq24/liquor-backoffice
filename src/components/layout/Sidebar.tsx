@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard,
   Package,
+  Tag,
   TrendingUp,
   ShoppingCart,
   CreditCard,
@@ -22,6 +23,12 @@ const navigationItems: NavItem[] = [
     href: '/dashboard',
     icon: <LayoutDashboard className="w-5 h-5 text-white" />,
     requiredRoles: ['ADMIN', 'MANAGER', 'OPERATOR'],
+  },
+  {
+    name: 'Marcas',
+    href: '/catalog/brands',
+    icon: <Tag className="w-5 h-5 text-white" />,
+    requiredRoles: ['ADMIN', 'MANAGER'],
   },
   {
     name: 'Productos',
