@@ -4,7 +4,7 @@ import { Package } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { LoginForm } from '../components/LoginForm';
 import type { LoginFormData } from '../schemas/loginSchema';
-
+import { BrandMark } from '@/components/atoms/BrandMark';
 export function LoginPage() {
   const navigate = useNavigate();
   const { login, isAuthenticated, isLoading } = useAuth();
@@ -55,9 +55,9 @@ export function LoginPage() {
       <div className="w-full max-w-md">
         {/* Logo / Branding */}
         <div className="text-center mb-10">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-secondary bg-opacity-20 mb-6 border-2 border-secondary border-opacity-40">
-            <Package className="w-8 h-8 text-secondary" />
-          </div>
+         
+            <BrandMark variant="isotipo" height={100} label="LicoresYaaa Logo" />
+          
           <h1 className="text-4xl font-bold text-primary mb-1">LicoresYaaa</h1>
           <p className="text-primar text-sm tracking-wide">Panel de Administración</p>
         </div>

@@ -9,6 +9,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useAuth } from '@/domains/auth/hooks/useAuth';
+import { BrandMark } from '../atoms/BrandMark';
 
 interface NavItem {
   name: string;
@@ -79,8 +80,8 @@ export function Sidebar() {
       {/* Logo Section */}
       <div className="p-6 border-b border-primary-dark">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center">
-            <Package className="w-6 h-6 text-white" />
+          <div className="w-10 h-10 rounded-lg flex items-center justify-center">
+            <BrandMark variant="isotipo" height={60} label="LicoresYaaa Logo"/>
           </div>
           <div>
             <h1 className="text-lg font-bold text-white">LicoresYaaa</h1>
